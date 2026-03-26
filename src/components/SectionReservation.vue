@@ -147,10 +147,10 @@ function onSubmit(e) {
       </div>
 
       <div class="divider" aria-hidden="true" />
-      <div class="muted">
+      <!-- <div class="muted">
         Astuce: remplace le contenu des services dans `src/data/services.js` et les liens emails
         dans les composants.
-      </div>
+      </div> -->
     </div>
   </div>
 </template>
