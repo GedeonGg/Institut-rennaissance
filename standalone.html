@@ -1,0 +1,954 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Renaissance Institut</title>
+    <meta
+      name="description"
+      content="Renaissance Institut - Maquillage, beaute et accessoires. Reservez votre prochain rendez-vous."
+    />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Corbel&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Vue 3 (global build) -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+
+    <style>
+      :root {
+        --brand-brown: #b46757;
+        --brand-salmon: #e38c79;
+        --brand-cream: #eeeeee;
+        --text: #2a2a2a;
+        --muted: #bebebe;
+        --border: #d2d2d2;
+
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        --radius: 18px;
+        --radius-sm: 12px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+
+      body {
+        margin: 0;
+        font-family: Corbel, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+        color: var(--text);
+        background: radial-gradient(900px 400px at 10% -10%, rgba(227, 140, 121, 0.15), transparent 60%),
+          radial-gradient(700px 300px at 90% 0%, rgba(180, 103, 87, 0.14), transparent 55%),
+          var(--brand-cream);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        width: min(1100px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      .section {
+        padding: 92px 0 64px;
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.75);
+        border: 1px solid rgba(210, 210, 210, 0.7);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(6px);
+      }
+
+      .btn {
+        border: 1px solid rgba(180, 103, 87, 0.35);
+        background: rgba(255, 255, 255, 0.8);
+        padding: 10px 14px;
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .btn:hover {
+        border-color: rgba(180, 103, 87, 0.7);
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, rgba(180, 103, 87, 0.95), rgba(227, 140, 121, 0.95));
+        color: white;
+        border-color: transparent;
+      }
+
+      .btn-primary:hover {
+        filter: brightness(1.03);
+      }
+
+      .title-serif {
+        font-family: Cinzel Decorative, Georgia, 'Times New Roman', Times, serif;
+        letter-spacing: 0.3px;
+      }
+
+      .divider {
+        height: 2px;
+        background: linear-gradient(90deg, rgba(180, 103, 87, 0.8), rgba(227, 140, 121, 0.4));
+        border-radius: 999px;
+        margin: 14px 0;
+      }
+
+      /* Top bar */
+      header.topbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        border-bottom: 1px solid rgba(210, 210, 210, 0.8);
+        background: rgba(238, 238, 238, 0.55);
+        backdrop-filter: blur(10px);
+      }
+
+      .topbar-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 0;
+        gap: 16px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 240px;
+      }
+
+      .brand-mark {
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        border-radius: 999px;
+        background: radial-gradient(circle at 30% 20%, rgba(227, 140, 121, 0.35), transparent 55%), rgba(255, 255, 255, 0.6);
+        border: 2px solid rgba(180, 103, 87, 0.7);
+        font-family: Cinzel Decorative, Georgia, serif;
+        font-weight: 700;
+        color: rgba(180, 103, 87, 0.95);
+      }
+
+      .brand-name {
+        font-size: 18px;
+      }
+
+      .brand-sub {
+        font-size: 12px;
+        color: rgba(42, 42, 42, 0.7);
+        margin-top: 2px;
+      }
+
+      nav.nav {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .nav-btn {
+        border: 1px solid rgba(210, 210, 210, 0.9);
+        background: rgba(255, 255, 255, 0.55);
+        padding: 10px 12px;
+        border-radius: 999px;
+        cursor: pointer;
+        font-weight: 700;
+        color: rgba(42, 42, 42, 0.85);
+      }
+
+      .nav-btn.nav-btn--active {
+        border-color: rgba(180, 103, 87, 0.75);
+        background: rgba(255, 255, 255, 0.8);
+        box-shadow: 0 10px 30px rgba(180, 103, 87, 0.18);
+      }
+
+      /* Hero */
+      .hero {
+        padding: 26px;
+      }
+      .hero-inner {
+        display: grid;
+        grid-template-columns: 1.35fr 0.65fr;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .chip {
+        width: fit-content;
+        margin-bottom: 14px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(210, 210, 210, 0.75);
+        background: rgba(255, 255, 255, 0.7);
+        font-weight: 700;
+      }
+
+      .chip-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--brand-brown), var(--brand-salmon));
+        box-shadow: 0 10px 20px rgba(180, 103, 87, 0.25);
+      }
+
+      .hero-title {
+        font-size: clamp(34px, 4.2vw, 54px);
+        margin: 0;
+        line-height: 1.02;
+        font-weight: 700;
+      }
+
+      .hero-title-accent {
+        color: rgba(180, 103, 87, 0.95);
+      }
+
+      .hero-sub {
+        margin: 12px 0 0;
+        max-width: 60ch;
+        font-size: 16px;
+        line-height: 1.6;
+        color: rgba(42, 42, 42, 0.78);
+      }
+
+      .hero-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 14px;
+      }
+
+      .badge {
+        padding: 8px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(210, 210, 210, 0.75);
+        background: rgba(255, 255, 255, 0.65);
+        font-weight: 700;
+        font-size: 12px;
+      }
+
+      .hero-right {
+        display: grid;
+        place-items: center;
+      }
+
+      .ring {
+        width: min(280px, 100%);
+        aspect-ratio: 1;
+        border-radius: 999px;
+        border: 2px solid rgba(180, 103, 87, 0.6);
+        display: grid;
+        place-items: center;
+        background: radial-gradient(circle at 35% 30%, rgba(227, 140, 121, 0.3), transparent 50%), rgba(255, 255, 255, 0.35);
+        position: relative;
+      }
+
+      .ring:after {
+        content: '';
+        position: absolute;
+        width: 92%;
+        height: 92%;
+        border-radius: 999px;
+        border: 2px solid rgba(180, 103, 87, 0.35);
+        inset: 4%;
+      }
+
+      .ring-letter {
+        font-family: Cinzel Decorative, Georgia, serif;
+        font-size: 120px;
+        font-weight: 700;
+        color: rgba(180, 103, 87, 0.95);
+        letter-spacing: -3px;
+      }
+
+      /* About */
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 18px;
+      }
+
+      .about-card {
+        padding: 22px;
+      }
+
+      .p {
+        margin: 10px 0 0;
+        line-height: 1.75;
+        color: rgba(42, 42, 42, 0.82);
+      }
+
+      .small-title {
+        font-size: 18px;
+        margin: 0 0 10px;
+      }
+
+      .list {
+        display: grid;
+        gap: 14px;
+        margin-top: 8px;
+      }
+
+      .list-item {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+      }
+
+      .bullet {
+        width: 12px;
+        height: 12px;
+        border-radius: 999px;
+        margin-top: 6px;
+        background: linear-gradient(135deg, var(--brand-brown), var(--brand-salmon));
+        box-shadow: 0 10px 20px rgba(180, 103, 87, 0.25);
+      }
+
+      .muted {
+        color: rgba(42, 42, 42, 0.65);
+        font-size: 13px;
+        margin-top: 2px;
+        line-height: 1.5;
+      }
+
+      /* Forms */
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 18px;
+      }
+
+      .contact-card,
+      .contact-side {
+        padding: 22px;
+      }
+
+      .lead {
+        margin: 8px 0 14px;
+        color: rgba(42, 42, 42, 0.78);
+        line-height: 1.7;
+      }
+
+      form.form {
+        display: grid;
+        gap: 12px;
+      }
+
+      .field {
+        display: grid;
+        gap: 6px;
+        font-weight: 700;
+        color: rgba(42, 42, 42, 0.86);
+      }
+
+      input,
+      select,
+      textarea {
+        border: 1px solid rgba(210, 210, 210, 0.95);
+        border-radius: var(--radius-sm);
+        padding: 10px 12px;
+        background: rgba(255, 255, 255, 0.7);
+        font: inherit;
+        outline: none;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: rgba(180, 103, 87, 0.75);
+        box-shadow: 0 0 0 4px rgba(180, 103, 87, 0.12);
+      }
+
+      .actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 4px;
+      }
+
+      /* Social icons */
+      .socials {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .social {
+        width: 44px;
+        height: 44px;
+        border-radius: 999px;
+        border: 1px solid rgba(210, 210, 210, 0.9);
+        background: rgba(255, 255, 255, 0.7);
+        display: grid;
+        place-items: center;
+        color: rgba(180, 103, 87, 0.92);
+        transition: transform 120ms ease, border-color 120ms ease;
+      }
+
+      .social:hover {
+        transform: translateY(-1px);
+        border-color: rgba(180, 103, 87, 0.7);
+      }
+
+      /* Reservation */
+      .reservation-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 18px;
+      }
+
+      .reservation-card,
+      .reservation-side {
+        padding: 22px;
+      }
+
+      .subtle {
+        background: rgba(255, 255, 255, 0.6);
+      }
+
+      .service-preview {
+        padding: 14px;
+      }
+
+      .preview-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--brand-brown), var(--brand-salmon));
+        box-shadow: 0 10px 20px rgba(180, 103, 87, 0.25);
+      }
+
+      .preview-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 8px;
+        color: rgba(42, 42, 42, 0.78);
+      }
+
+      .preview-desc {
+        margin-top: 10px;
+        color: rgba(42, 42, 42, 0.72);
+        line-height: 1.6;
+      }
+
+      .steps {
+        display: grid;
+        gap: 14px;
+        margin-top: 10px;
+      }
+
+      .step {
+        display: grid;
+        grid-template-columns: 34px 1fr;
+        gap: 12px;
+        align-items: flex-start;
+      }
+
+      .step-num {
+        width: 34px;
+        height: 34px;
+        border-radius: 999px;
+        display: grid;
+        place-items: center;
+        background: rgba(180, 103, 87, 0.12);
+        border: 1px solid rgba(180, 103, 87, 0.25);
+        color: rgba(180, 103, 87, 0.95);
+        font-weight: 800;
+      }
+
+      .small-title2 {
+        font-size: 18px;
+        margin: 0 0 10px;
+      }
+
+      @media (max-width: 900px) {
+        .hero-inner {
+          grid-template-columns: 1fr;
+        }
+        .about-grid,
+        .contact-grid,
+        .reservation-grid {
+          grid-template-columns: 1fr;
+        }
+        .topbar-inner {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .brand {
+          min-width: unset;
+        }
+        nav.nav {
+          width: 100%;
+          justify-content: flex-start;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .container {
+          width: min(1100px, calc(100% - 26px));
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <div class="container topbar-inner">
+          <div class="brand" aria-label="Renaissance Institut">
+            <div class="brand-mark" aria-hidden="true">R</div>
+            <div class="brand-text">
+              <div class="brand-name title-serif">Renaissance Institut</div>
+              <div class="brand-sub">Maquillage • Beaute • Accessoires</div>
+            </div>
+          </div>
+          <nav class="nav" aria-label="Navigation">
+            <button
+              v-for="it in items"
+              :key="it.key"
+              class="nav-btn"
+              :class="{ 'nav-btn--active': activeTab === it.key }"
+              type="button"
+              @click="goTo(it.key)"
+            >
+              {{ it.label }}
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <section class="section" id="tab-accueil" v-show="activeTab === 'accueil'">
+          <div class="container">
+            <div class="hero card">
+              <div class="hero-inner">
+                <div>
+                  <div class="chip">
+                    <span class="chip-dot" aria-hidden="true"></span>
+                    Beaute • Maquillage • Accessoires
+                  </div>
+                  <h1 class="hero-title title-serif">
+                    Renaissance <span class="hero-title-accent">Institut</span>
+                  </h1>
+                  <p class="hero-sub">
+                    Un espace dedie a votre eclat: conseils, techniques et accessoires pour sublimer
+                    chaque moment.
+                  </p>
+                  <div class="divider" aria-hidden="true"></div>
+                  <div class="hero-badges">
+                    <span class="badge">Rendez-vous</span>
+                    <span class="badge">Conseils beaute</span>
+                    <span class="badge">Services sur-mesure</span>
+                  </div>
+                </div>
+                <div class="hero-right" aria-hidden="true">
+                  <div class="ring">
+                    <div class="ring-letter">R</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="tab-a-propos" v-show="activeTab === 'a-propos'">
+          <div class="container">
+            <div class="about-grid">
+              <div class="card about-card">
+                <h2 class="title-serif">A propos</h2>
+                <p class="p">
+                  Renaissance Institut est un salon de beaute specialise en maquillage et accessoires.
+                  Nous mettons l'accent sur l'ecoute, la mise en valeur de votre style et des produits
+                  choisis avec soin.
+                </p>
+                <div class="divider" aria-hidden="true"></div>
+                <p class="p">
+                  Que ce soit pour un evenement, un rendu naturel ou une transformation complete,
+                  notre equipe vous accompagne pour vous sentir belle et confiante.
+                </p>
+              </div>
+
+              <div class="card about-card">
+                <h3 class="title-serif small-title">Notre promesse</h3>
+                <div class="list">
+                  <div class="list-item">
+                    <span class="bullet" aria-hidden="true"></span>
+                    <div>
+                      <strong>Conseil sur-mesure</strong>
+                      <div class="muted">Teintes, textures et techniques adaptees a votre visage.</div>
+                    </div>
+                  </div>
+                  <div class="list-item">
+                    <span class="bullet" aria-hidden="true"></span>
+                    <div>
+                      <strong>Maquillage & beaute</strong>
+                      <div class="muted">Pour un resultat harmonieux, durable et confortable.</div>
+                    </div>
+                  </div>
+                  <div class="list-item">
+                    <span class="bullet" aria-hidden="true"></span>
+                    <div>
+                      <strong>Accessoires selectionnes</strong>
+                      <div class="muted">Finition, outils et elements qui font toute la difference.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="tab-contact" v-show="activeTab === 'contact'">
+          <div class="container">
+            <div class="contact-grid">
+              <div class="card contact-card">
+                <h2 class="title-serif">Contact</h2>
+                <p class="lead">
+                  Ecrivez-nous pour toute demande. Reponse rapide et accompagnement personnalise.
+                </p>
+
+                <form class="form" @submit.prevent="sendContact">
+                  <label class="field">
+                    <span>Nom</span>
+                    <input v-model="contactForm.name" type="text" autocomplete="name" placeholder="Votre nom" />
+                  </label>
+
+                  <label class="field">
+                    <span>Email</span>
+                    <input
+                      v-model="contactForm.email"
+                      type="email"
+                      autocomplete="email"
+                      placeholder="vous@exemple.com"
+                      required
+                    />
+                  </label>
+
+                  <label class="field">
+                    <span>Message</span>
+                    <textarea
+                      v-model="contactForm.message"
+                      rows="5"
+                      placeholder="Dites-nous ce que vous souhaitez..."
+                      required
+                    ></textarea>
+                  </label>
+
+                  <div class="actions">
+                    <button class="btn btn-primary" type="submit">Envoyer</button>
+                    <a class="btn" :href="`mailto:${contactEmail}`">Email direct</a>
+                  </div>
+                </form>
+              </div>
+
+              <div class="card contact-side">
+                <h3 class="title-serif small-title2">Reseaux sociaux</h3>
+                <p class="muted">
+                  Suivez les nouveautes, looks & promotions. (Remplace les liens dans le code par tes URLs officielles.)
+                </p>
+
+                <div class="socials" aria-label="Reseaux sociaux">
+                  <a v-for="s in socials" :key="s.key" class="social" :href="s.href" target="_blank" rel="noopener noreferrer" :aria-label="s.label">
+                    <span aria-hidden="true" style="display:grid;place-items:center;color:currentColor;">
+                      <svg v-if="s.key==='instagram'" viewBox="0 0 24 24" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Z" stroke="currentColor" stroke-width="1.8"/>
+                        <path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z" stroke="currentColor" stroke-width="1.8"/>
+                        <path d="M17.5 6.6h.01" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                      </svg>
+                      <svg v-else-if="s.key==='facebook'" viewBox="0 0 24 24" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v3H7v3h3v6h3v-6h3l1-3h-4v-3c0-.6.4-1 1-1Z" fill="currentColor"/>
+                      </svg>
+                      <svg v-else-if="s.key==='tiktok'" viewBox="0 0 24 24" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 3v12.5a3.8 3.8 0 1 1-3-3.7V8.6c1.1.7 2.5 1 4 1V3h-1Z" fill="currentColor"/>
+                        <path d="M14 3h2c.6 1.9 2 3.1 4 3.3V8c-2.1-.1-3.6-1-4.5-2.1V3Z" fill="currentColor" opacity="0.55"/>
+                      </svg>
+                      <svg v-else viewBox="0 0 24 24" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2a10 10 0 0 0-8.7 15l-1 5 5-1A10 10 0 1 0 12 2Z" stroke="currentColor" stroke-width="1.7"/>
+                        <path d="M8.5 8.3c.4-.8 1.1-.8 1.6-.4.4.4.8.8 1 1.2.2.4.1.8-.2 1.1l-.4.4c.8 1.5 2 2.7 3.5 3.5l.4-.4c.3-.3.7-.4 1.1-.2.4.2.8.6 1.2 1 .4.5.4 1.2-.4 1.6-.7.4-1.6.5-2.4.2-4-1.3-7.2-4.5-8.5-8.5-.3-.8-.2-1.7.2-2.4Z" fill="currentColor"/>
+                      </svg>
+                    </span>
+                  </a>
+                </div>
+
+                <div class="divider" aria-hidden="true"></div>
+
+                <h3 class="title-serif small-title2">Coordonnees</h3>
+                <p class="muted">Email: <strong>{{ contactEmail }}</strong></p>
+                <p class="muted">Adresse: <span style="opacity:0.45;">A completer</span></p>
+                <p class="muted">Horaires: <span style="opacity:0.45;">A completer</span></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="tab-reservation" v-show="activeTab === 'reservation'">
+          <div class="container">
+            <div class="reservation-grid">
+              <div class="card reservation-card">
+                <h2 class="title-serif">Reservation</h2>
+                <p class="lead">
+                  Choisissez un service dans la liste deroulante, puis indiquez vos informations. Nous vous contactons rapidement pour confirmer.
+                </p>
+
+                <form class="form" @submit.prevent="sendReservation">
+                  <label class="field">
+                    <span>Service</span>
+                    <select v-model="selectedId" required>
+                      <option v-for="s in services" :key="s.id" :value="s.id">{{ s.name }}</option>
+                    </select>
+                  </label>
+
+                  <div class="service-preview card subtle" v-if="selectedService">
+                    <div class="preview-title">
+                      <span class="dot" aria-hidden="true"></span>
+                      <strong>{{ selectedService.name }}</strong>
+                    </div>
+                    <div class="preview-meta">
+                      <span><strong>Durée:</strong> {{ selectedService.duration }}</span>
+                      <span><strong>Prix:</strong> {{ selectedService.price }}</span>
+                    </div>
+                    <div class="preview-desc">{{ selectedService.description }}</div>
+                  </div>
+
+                  <label class="field">
+                    <span>Nom</span>
+                    <input v-model="reservationForm.name" type="text" autocomplete="name" placeholder="Votre nom" />
+                  </label>
+
+                  <label class="field">
+                    <span>Telephone</span>
+                    <input v-model="reservationForm.phone" type="tel" autocomplete="tel" placeholder="Numero de telephone" />
+                  </label>
+
+                  <label class="field">
+                    <span>Date souhaitee (optionnel)</span>
+                    <input v-model="reservationForm.preferredDate" type="text" placeholder="Ex: Samedi apres-midi" />
+                  </label>
+
+                  <label class="field">
+                    <span>Message (optionnel)</span>
+                    <textarea v-model="reservationForm.note" rows="4" placeholder="Dites-nous ce que vous cherchez (evenement, style, etc.)"></textarea>
+                  </label>
+
+                  <div class="actions">
+                    <button class="btn btn-primary" type="submit">Demander une reservation</button>
+                    <a class="btn" :href="`mailto:${reservationEmail}`">Email direct</a>
+                  </div>
+                </form>
+              </div>
+
+              <div class="card reservation-side">
+                <h3 class="title-serif small-title2">Comment ca se passe</h3>
+                <div class="steps">
+                  <div class="step">
+                    <div class="step-num">1</div>
+                    <div>
+                      <strong>Choisissez</strong>
+                      <div class="muted">Le service qui correspond a votre besoin.</div>
+                    </div>
+                  </div>
+                  <div class="step">
+                    <div class="step-num">2</div>
+                    <div>
+                      <strong>Envoyez</strong>
+                      <div class="muted">Votre demande par email via le formulaire.</div>
+                    </div>
+                  </div>
+                  <div class="step">
+                    <div class="step-num">3</div>
+                    <div>
+                      <strong>Confirmation</strong>
+                      <div class="muted">On revient vers vous pour valider le rendez-vous.</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="divider" aria-hidden="true"></div>
+                <div class="muted">
+                  Astuce: modifie la liste des services et les emails dans ce fichier.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const { createApp, ref, computed, nextTick } = Vue
+
+      createApp({
+        setup() {
+          const items = [
+            { key: 'accueil', label: 'Accueil' },
+            { key: 'a-propos', label: 'A propos' },
+            { key: 'contact', label: 'Contact' },
+            { key: 'reservation', label: 'Reservation' },
+          ]
+
+          const activeTab = ref('accueil')
+          function goTo(tab) {
+            activeTab.value = tab
+            nextTick(() => {
+              document
+                .getElementById('tab-' + tab)
+                ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+            })
+          }
+
+          const contactEmail = ref('contact@rennaisance-institut.com')
+          const contactForm = ref({ name: '', email: '', message: '' })
+
+          const socials = [
+            { key: 'instagram', label: 'Instagram', href: 'https://instagram.com/' },
+            { key: 'facebook', label: 'Facebook', href: 'https://facebook.com/' },
+            { key: 'tiktok', label: 'TikTok', href: 'https://tiktok.com/' },
+            { key: 'whatsapp', label: 'WhatsApp', href: 'https://wa.me/' },
+          ]
+
+          function buildMailtoContact() {
+            const subject = 'Demande de contact - Renaissance Institut'
+            const bodyLines = [
+              'Bonjour Renaissance Institut,',
+              '',
+              `Je m'appelle ${contactForm.value.name || '[Nom]'}.`,
+              `Mon email: ${contactForm.value.email || '[Email]'}.`,
+              '',
+              contactForm.value.message || '[Message]',
+              '',
+              'Merci,',
+              (contactForm.value.name || '').trim(),
+            ]
+            const body = bodyLines.join('\n')
+            const params = new URLSearchParams({ subject, body })
+            return `mailto:${encodeURIComponent(contactEmail.value)}?${params.toString()}`
+          }
+
+          function sendContact() {
+            window.location.href = buildMailtoContact()
+          }
+
+          const services = [
+            {
+              id: 'makeup-soiree',
+              name: 'Maquillage soiree',
+              duration: '60 min',
+              price: 'Sur devis',
+              description: 'Un regard sublime et un rendu harmonieux.',
+            },
+            {
+              id: 'makeup-mariage',
+              name: 'Maquillage mariage',
+              duration: '90 min',
+              price: 'Sur devis',
+              description: 'Tenue, tenue photo et conseils avant le jour J.',
+            },
+            {
+              id: 'brows',
+              name: 'Sourcils (mise en forme)',
+              duration: '30 min',
+              price: 'Sur devis',
+              description: 'Correction, mise en forme et conseil personnalise.',
+            },
+            {
+              id: 'lash',
+              name: 'Cils (soin & mise en beaute)',
+              duration: '45 min',
+              price: 'Sur devis',
+              description: 'Traitement doux pour un regard plus intense.',
+            },
+            {
+              id: 'makeup-cours',
+              name: 'Cours maquillage',
+              duration: '75 min',
+              price: 'Sur devis',
+              description: 'Apprenez les techniques adaptees a votre carnation.',
+            },
+          ]
+
+          const selectedId = ref(services[0]?.id || '')
+          const selectedService = computed(() => services.find((s) => s.id === selectedId.value))
+
+          const reservationEmail = ref('contact@rennaisance-institut.com')
+          const reservationForm = ref({ name: '', phone: '', preferredDate: '', note: '' })
+
+          function buildMailtoReservation() {
+            const s = selectedService.value
+            const subject = 'Demande de reservation - ' + (s ? s.name : 'Service')
+            const bodyLines = [
+              'Bonjour Renaissance Institut,',
+              '',
+              'Je souhaite reserver le service: ' + (s ? s.name : '[Service]') + '.',
+              'Duree: ' + (s ? s.duration : '[Duree]'),
+              'Prix: ' + (s ? s.price : '[Prix]'),
+              '',
+              'Nom: ' + (reservationForm.value.name || '[Nom]'),
+              'Telephone: ' + (reservationForm.value.phone || '[Telephone]'),
+              'Date souhaitee: ' + (reservationForm.value.preferredDate || '[Date souhaitee]'),
+              '',
+              'Note: ' + (reservationForm.value.note || '[Note]'),
+              '',
+              'Merci,',
+              (reservationForm.value.name || '').trim(),
+            ]
+            const body = bodyLines.join('\n')
+            const params = new URLSearchParams({ subject, body })
+            return `mailto:${encodeURIComponent(reservationEmail.value)}?${params.toString()}`
+          }
+
+          function sendReservation() {
+            window.location.href = buildMailtoReservation()
+          }
+
+          return {
+            items,
+            activeTab,
+            goTo,
+            contactEmail,
+            contactForm,
+            socials,
+            sendContact,
+            services,
+            selectedId,
+            selectedService,
+            reservationEmail,
+            reservationForm,
+            sendReservation,
+          }
+        },
+      }).mount('#app')
+    </script>
+  </body>
+</html>
+
